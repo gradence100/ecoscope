@@ -1,0 +1,20 @@
+[project]
+name = "ecoscope"
+version = "1.0.0"
+description = "Multi-project ecosystem explorer — see what exists, how projects relate, and where to start."
+requires-python = ">=3.6"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Jiang Nuo (姜诺)"},
+]
+
+[project.urls]
+GitHub = "https://github.com/gradence100/ecoscope"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["ecoscope*"]

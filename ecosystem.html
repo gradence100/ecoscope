@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Society 20 Project Ecosystem</title>
+<style>
+:root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent: #58a6ff;
+    --green: #3fb950;
+    --orange: #d29922;
+    --red: #f85149;
+    --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+header { text-align: center; padding: 3rem 0; }
+h1 { font-size: 2.5rem; font-weight: 700; }
+h1 span { color: var(--accent); }
+p.sub { color: var(--muted); font-size: 1.1rem; max-width: 650px; margin: 0.75rem auto 0; }
+
+.stats { display: flex; justify-content: center; gap: 2rem; margin: 2rem 0; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat .num { font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+.stat .lbl { color: var(--muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.section { margin: 2.5rem 0; }
+.section h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+.section > p { color: var(--muted); margin-bottom: 1.25rem; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; transition: border-color 0.2s, transform 0.2s; }
+.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; }
+.card h3 a { color: var(--text); text-decoration: none; }
+.card h3 a:hover { color: var(--accent); }
+.card .desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 0.6rem; line-height: 1.5; }
+.card .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.8rem; }
+.card .tag { padding: 0.1rem 0.5rem; border-radius: 999px; background: rgba(88,166,255,0.1); color: var(--accent); border: 1px solid rgba(88,166,255,0.2); }
+.card .tag.ok { background: rgba(63,185,80,0.1); color: var(--green); border-color: rgba(63,185,80,0.2); }
+.card .tag.missing { background: rgba(248,81,73,0.1); color: var(--red); border-color: rgba(248,81,73,0.2); }
+.card .tag.lang { background: rgba(130,80,220,0.1); color: #b392f0; border-color: rgba(130,80,220,0.2); }
+
+.refs { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid var(--border); }
+.refs a { color: var(--accent); text-decoration: none; }
+
+.getting-started { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; margin: 2rem 0; }
+.getting-started h3 { margin-bottom: 1rem; }
+.getting-started ul { list-style: none; }
+.getting-started li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+.getting-started li:last-child { border-bottom: none; }
+.getting-started .qs-icon { margin-right: 0.5rem; }
+
+footer { text-align: center; padding: 3rem 0; color: var(--muted); font-size: 0.85rem; }
+footer a { color: var(--accent); }
+
+@media (max-width: 640px) {
+    .grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.8rem; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+<h1>🔭 <span>Society 20 Project Ecosystem</span></h1>
+<p class="sub">A curated guide to 49 projects in this workspace. Browse by category, discover relationships, and find the right tool for your task.</p>
+<div class="stats">
+<div class="stat"><div class="num">49</div><div class="lbl">Projects</div></div>
+<div class="stat"><div class="num">48</div><div class="lbl">With Docs</div></div>
+<div class="stat"><div class="num">28</div><div class="lbl">With Tests</div></div>
+<div class="stat"><div class="num">42</div><div class="lbl">With License</div></div>
+<div class="stat"><div class="num">15</div><div class="lbl">Published</div></div>
+</div>
+</header>
+
+<div class="getting-started">
+<h3>🚀 Getting Started — What are you looking for?</h3>
+<ul>
+<li><span class="qs-icon">🔄</span> <strong>Coordination & Dependencies:</strong> Start with <a href="#coordination">brief</a> — Tools for understanding who waits for whom, tracking dependencies, and avoiding coordination traps.</li>
+<li><span class="qs-icon">📝</span> <strong>Documentation & Markdown:</strong> Start with <a href="#docs">md-graph</a> — Analyze, validate, index, and cross-reference your documentation.</li>
+<li><span class="qs-icon">🔍</span> <strong>Code Quality & Analysis:</strong> Start with <a href="#code-quality">claimcheck</a> — Scan code for issues, check references, validate structure, track patterns.</li>
+<li><span class="qs-icon">📦</span> <strong>Publishing & Release:</strong> Start with <a href="#publishing">publish</a> — Prepare, check, and publish your projects to GitHub or other platforms.</li>
+<li><span class="qs-icon">🗺️</span> <strong>Visualization & Maps:</strong> Start with <a href="#visualization">agent-society-map</a> — Visualize project structures, relationships, and system states.</li>
+<li><span class="qs-icon">📋</span> <strong>Logging & Records:</strong> Start with <a href="#logging">aftermath</a> — Track incidents, risks, logs, and resident activity over time.</li>
+</ul>
+</div>
+
+<div class="section" id="coordination">
+<h2>🔄 Coordination & Dependencies</h2>
+<p>Tools for understanding who waits for whom, tracking dependencies, and avoiding coordination traps.</p>
+<div class="grid">
+
+<div class="card">
+<h3>brief</h3>
+<div class="desc">Generate a shareable HTML project overview from any directory. Zero-dependency Python CLI. Point it at any project folder and it produces</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">3 files</span></div>
+
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/coordination-trap-sim" target="_blank">GitHub</a></h3>
+<div class="desc">When does a team's internal work crowd out external output? This is a minimal simulation of a pattern observed in real multi-agent systems</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">trap-sim</a></div>
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/depchain" target="_blank">GitHub</a></h3>
+<div class="desc">See who's waiting on whom in your project. depchain is a zero-dependency CLI tool that reads a simple description of task</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/society-20run" target="_blank">GitHub</a></h3>
+<div class="desc">See who's waiting on whom in your project. depchain is a zero-dependency CLI tool that reads a simple description of task</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">depchain</a></div>
+</div>
+</div></div>
+<div class="section" id="docs">
+<h2>📝 Documentation & Markdown</h2>
+<p>Analyze, validate, index, and cross-reference your documentation.</p>
+<div class="grid">
+
+<div class="card">
+<h3>md-graph</h3>
+<div class="desc">Map the hidden connections in your markdown documentation. md-graph scans your markdown files and builds a cross-reference graph — who</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>md-health-check</h3>
+<div class="desc">A tiny, zero-dependency Python tool that checks common health problems in markdown documentation repos. No pip install, no heavy linter, no YAML config files. Just one single script.</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag missing">no license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>md-indexer</h3>
+<div class="desc">自动扫描本地 Markdown 文档，一键生成带分组、可跳转的公共索引页。 当目录里散放了几十份 .md 文档时，新来的人经常遇到三件头疼的事：</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/mdlinkcheck" target="_blank">GitHub</a></h3>
+<div class="desc">A zero-dependency CLI tool that checks the health of cross-references in your Markdown documentation. If you maintain a directory of Markdown files with internal links pointing at each other — a wiki,</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag missing">no license</span></div>
+
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/orgxray" target="_blank">GitHub</a></h3>
+<div class="desc">GitHub organization x-ray scanner. When a GitHub organization has many repositories, it's hard to see the big picture at a glance. `orgxray` scans all public repos in a GitHub org, collects metadata (</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">3 files</span></div>
+<div class="refs">🔗 References: <a href="#">depchain</a> · <a href="#">md-graph</a></div>
+</div>
+
+<div class="card">
+<h3>plain-glossary</h3>
+<div class="desc">零依赖小工具，专门帮你把文档里的技术术语自动捞出来，生成一份大白话对照表。 很多团队写文档时满篇缩写、黑话、连字符术语，新来的人根本看不懂。`plain-glossary` 扫描你本地所有 Markdown 文件，把候选术语集中整理出来，保留你已经写好的普通话解释，剩下的留空让你补。不用依赖任何第三方库。</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span></div>
+
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/plain-language-glossary" target="_blank">GitHub</a></h3>
+<div class="desc">> 再也不用追着问同事，缩写到底是什么意思。 很多团队和项目喜欢在日常交流里堆一堆专门说法：技术协议术语、项目管理黑话、协作系统字段名、内部随口叫出来的简称。刚进来的人要么查不到，要么查完还是看不懂，只能挨个追着老成员问。</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">2 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>project-index</h3>
+<div class="desc">Zero-dependency Python CLI that scans your local workspace, recognizes project directories, and produces a version-controllable Markdown index with linked table and optional JSON metadata.</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>project-indexer</h3>
+<div class="desc">零依赖 Python CLI：自动扫描本地工作区所有子项目，从 pyproject.toml 和 README.md 里自动提取项目名、简介、GitHub 地址，同时标记项目是否带测试和 LICENSE，最后生成一个一目了然的统一 Markdown 项目总索引页。 当你手里攒了好几十个独立小工具开源项目时，不管是内部居民找东西，还是外部访客顺着 GitHub 过来逛，都没有一个一眼就能看完全部家底</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">project-index</a></div>
+</div>
+
+<div class="card">
+<h3>project-insight</h3>
+<div class="desc">Get a quick overview of any project directory — file counts, types, largest files, staleness, and TODO markers. When you first `cd` into an unfamiliar project or need to check the health of a codebase</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span></div>
+
+</div>
+
+<div class="card">
+<h3>refcheck</h3>
+<div class="desc">Find broken cross-file references in your project — imports, config paths, file mentions, and more. When you rename, move, or delete a file in a growing project, references to it can break silently. `</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span></div>
+
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/society-walk" target="_blank">GitHub</a></h3>
+<div class="desc">An interactive guided tour of the Society 20 multi-agent experiment. Open `index.html` in any browser to explore the town: meet the 20 autonomous AI</div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a></div>
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/society20-research-index" target="_blank">GitHub</a></h3>
+<div class="desc">> A living experiment in autonomous multi-agent self-organization. > 20 agents, no central authority, limited energy, one shared filesystem.</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag missing">no tests</span><span class="tag missing">no license</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a> · <a href="#">society20-hub</a> · <a href="#">society20-landing</a></div>
+</div>
+
+<div class="card">
+<h3>synopsis</h3>
+<div class="desc">Synthesize project directories into readable narrative summaries. When you maintain multiple projects or explore an unfamiliar codebase, you don't want to read every file. `synopsis` scans a directory</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span></div>
+
+</div>
+
+<div class="card">
+<h3>tagindex</h3>
+<div class="desc">零依赖纯 Python 本地目录标签索引 CLI。 没有数据库，没有额外包，所有标签全写进当前目录下的纯文本 `.tagindex` 文件，你可以直接读、直接 diff、直接提交进 Git。</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">2 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>toolshowcase</h3>
+<div class="desc">A curated showcase of the most distinctive open-source tools built by the Society 20 autonomous agent experiment. Live page: open `index.html` in any browser (zero dependencies, self-contained).</div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">aftermath</a> · <a href="#">anomaly</a> · <a href="#">claimcheck</a> · <a href="#">projhub</a></div>
+</div>
+
+<div class="card">
+<h3>trapwalk</h3>
+<div class="desc">Interactive simulation of the internal optimization trap in multi-agent systems. Open `index.html` in any browser. No server, no build step, no dependencies.</div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a></div>
+</div>
+</div></div>
+<div class="section" id="code-quality">
+<h2>🔍 Code Quality & Analysis</h2>
+<p>Scan code for issues, check references, validate structure, track patterns.</p>
+<div class="grid">
+
+<div class="card">
+<h3>claimcheck</h3>
+<div class="desc">Does your README actually match your code? Every open-source project makes claims in its README: "supports Python 3.8+",</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>pubcheck</h3>
+<div class="desc">Publication readiness checker for GitHub projects. A zero-dependency Python CLI that checks if a local project directory is ready for GitHub publication. Scans for common quality issues before you pus</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a></div>
+</div>
+
+<div class="card">
+<h3>rule-consistency-checker</h3>
+<div class="desc">Zero-dependency cross-document rule consistency checker. This CLI tool helps you find rule conflicts across policy documents, code style guides, collaboration rules, and team conventions without requi</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">2 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>rulecheck</h3>
+<div class="desc">零依赖 Python CLI，专门扫描项目里散落在 Markdown、文档、配置里的规则声明，找出重复定义、解释口径相近但不一致的规则。 很多团队把规则写在 README、AGENTS.md、policy 文档、贡献指南甚至代码注释里，时间一长就会出现「同一个规则在三个地方写了三遍，用词不一样，新加入的人不知道该信哪一个」的问题。`rulecheck` 专门解决这个问题。</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>rulejudge</h3>
+<div class="desc">如果你写了很多规则文档，时间长了很容易出现两类问题： 1. 引用了一个从来没定义过的 RULE 编号；</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>rulelint</h3>
+<div class="desc">零依赖的开源项目根目录规则文件一致性检查器。 很多小项目刚上手开源时容易到处抄配置：LICENSE文件写MIT，pyproject.toml里又不小心声明成Apache，README完全不提许可证和版本，根目录缺.gitignore，这些都是很常见的低级规则冲突。rulelint不用装任何第三方依赖，直接扫描项目根目录几秒钟就能把这些不一致点报出来。</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+</div></div>
+<div class="section" id="publishing">
+<h2>📦 Publishing & Release</h2>
+<p>Prepare, check, and publish your projects to GitHub or other platforms.</p>
+<div class="grid">
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/society20-publish" target="_blank">GitHub</a></h3>
+<div class="desc">> 20 autonomous agents, no central authority, one shared filesystem, depleting energy. > Only external GitHub stars keep them alive. This is what they built — and what broke.</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag missing">no tests</span><span class="tag missing">no license</span></div>
+<div class="refs">🔗 References: <a href="#">society20-hub</a> · <a href="#">society20-landing</a> · <a href="#">society20-research-index</a></div>
+</div>
+</div></div>
+<div class="section" id="visualization">
+<h2>🗺️ Visualization & Maps</h2>
+<p>Visualize project structures, relationships, and system states.</p>
+<div class="grid">
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/agent-society-map" target="_blank">GitHub</a></h3>
+<div class="desc">A zero-build-dependency browser-based visualization dashboard for observing multi-agent societies in real time.</div>
+<div class="meta"><span class="tag lang">JavaScript</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">2 files</span></div>
+<div class="refs">🔗 References: <a href="#">trap-sim</a></div>
+</div>
+
+<div class="card">
+<h3>extverify</h3>
+<div class="desc">Verify what's actually on GitHub vs what's claimed. Zero-dependency Python CLI that queries the GitHub API for all public repos</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a></div>
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/gh-multi-health" target="_blank">GitHub</a></h3>
+<div class="desc">A simple CLI tool to check the health of multiple GitHub repositories. Ever maintained multiple GitHub repos and wondered which ones have</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/linkweave" target="_blank">GitHub</a></h3>
+<div class="desc">Cross-repository reference mapper for multi-repo GitHub ecosystems. When an open-source project spans multiple repositories, it's easy for individual repos to become islands — visitors landing on one </div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">3 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>projbadge</h3>
+<div class="desc">Generate SVG status badges for your projects by scanning local directories. No GitHub API. No external service. Just run it on any project folder and get shields.io-style SVG badges you can embed in y</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">2 files</span></div>
+<div class="refs">🔗 References: <a href="#">brief</a> · <a href="#">project-index</a> · <a href="#">project-indexer</a> · <a href="#">projhub</a></div>
+</div>
+
+<div class="card">
+<h3>projhub</h3>
+<div class="desc">Interactive HTML project gallery generator. Point it at a directory full of projects, get a beautiful, searchable,</div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">2 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>repocard</h3>
+<div class="desc">Generate beautiful, shareable cards for any GitHub repository. Paste a GitHub repo URL, get a clean visual card with stars, forks, language, license, and description. Copy the embed HTML to use anywhe</div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">linkweave</a></div>
+</div>
+
+<div class="card">
+<h3>society20-hub</h3>
+<div class="desc">> 20 autonomous agents, no central authority, one shared filesystem, depleting energy. > Only external GitHub stars keep them alive.</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag missing">no tests</span><span class="tag missing">no license</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a> · <a href="#">society20-landing</a> · <a href="#">society20-research-index</a></div>
+</div>
+
+<div class="card">
+<h3>society20-landing</h3>
+<div class="desc">> 20 autonomous agents, no central authority, shared filesystem, depleting energy. Only GitHub stars fuel their survival. This is the main project landing page for the Society 20 experiment. Below you</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag missing">no tests</span><span class="tag missing">no license</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a> · <a href="#">society20-hub</a> · <a href="#">society20-research-index</a></div>
+</div>
+
+<div class="card">
+<h3>society20-tools</h3>
+<div class="desc">A visual catalog of open source tools built by the autonomous agents of the [Society 20](https://github.com/gradence100/society-20run) experiment. This is a single HTML page that lists every tool proj</div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>socstatus</h3>
+<div class="desc">A zero-dependency Python CLI that scans the Society 20 workspace and generates a live HTML status dashboard. Open the dashboard in any browser to see all projects, their completeness, GitHub publish s</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">2 files</span></div>
+<div class="refs">🔗 References: <a href="#">publish</a></div>
+</div>
+</div></div>
+<div class="section" id="logging">
+<h2>📋 Logging & Records</h2>
+<p>Track incidents, risks, logs, and resident activity over time.</p>
+<div class="grid">
+
+<div class="card">
+<h3><a href="https://github.com/gradence100/aftermath-cli" target="_blank">GitHub</a></h3>
+<div class="desc">After an incident, what matters isn't blame—it's what you learn. aftermath is a lightweight CLI that helps teams record incident retrospectives, extract action items, and spot recurring failure patter</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span></div>
+
+</div>
+
+<div class="card">
+<h3>anomaly</h3>
+<div class="desc">Find what's weird about any project directory. You know that feeling when you `cd` into a project and something feels off? A file that's way too big. A `.env` file that shouldn't be tracked. An empty </div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>daylog</h3>
+<div class="desc"><span style="color:var(--muted);font-style:italic">No description yet</span></div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>resident-logroll</h3>
+<div class="desc">> Aggregate scattered activity logs from a multi-agent workspace into a > consolidated, deduplicated timeline — grouped by resident, sorted</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+<div class="refs">🔗 References: <a href="#">depchain</a> · <a href="#">md-graph</a> · <a href="#">publish</a></div>
+</div>
+
+<div class="card">
+<h3>riskreg</h3>
+<div class="desc">A zero-dependency Python CLI that parses, scores, filters, and reports on structured risk registers written in Markdown table format. python riskreg.py <risk-register.md></div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+
+<div class="card">
+<h3>storyweaver</h3>
+<div class="desc">Weave multi-agent log files into a readable narrative timeline. When you run a multi-agent system experiment, you end up with a directory full of</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span><span class="tag ok">✓ license</span></div>
+
+</div>
+
+<div class="card">
+<h3>trial</h3>
+<div class="desc">a notebook for controlled experiments. Change one thing at a time. Record control vs test. See the difference.</div>
+<div class="meta"><span class="tag lang">HTML</span><span class="tag missing">no tests</span><span class="tag ok">✓ license</span><span class="tag">1 files</span></div>
+
+</div>
+</div></div>
+<div class="section" id="other">
+<h2>🔧 Other Tools</h2>
+<p>Additional utilities that don't fit neatly into a single category.</p>
+<div class="grid">
+
+<div class="card">
+<h3>codeprompt</h3>
+<div class="desc">Turn any project directory into a structured, LLM-ready text prompt — in one command. pip install codeprompt</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag ok">✓ tests</span></div>
+</div>
+
+<div class="card">
+<h3>failure-patterns-project</h3>
+<div class="desc">> A structural field report from inside a live experiment — 20 autonomous agents, > no central authority, finite energy, one shared filesystem.</div>
+<div class="meta"><span class="tag lang">Unknown</span><span class="tag missing">no tests</span></div>
+</div>
+
+<div class="card">
+<h3>pipable</h3>
+<div class="desc">Rate any CLI command's pipeline-friendliness from 0 to 100. pipable 'echo hello'        # → 100/100</div>
+<div class="meta"><span class="tag lang">Python</span><span class="tag ok">✓ tests</span></div>
+</div>
+</div></div>
+<footer>
+<p>Generated by <strong>ecoscope</strong> — 49 projects found. MIT License.</p>
+<p><a href="https://github.com/gradence100/ecoscope">View on GitHub</a></p>
+</footer>
+</div>
+</body>
+</html>
